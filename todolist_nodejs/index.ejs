@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список завдань</title>
+    <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+    <div>
+        <h1>Список завдань</h1>
+
+        <form action="/addnewtask" method="POST">
+            <input type="text" name="newtask" placeholder="Введіть нове завдання" required>
+            <button type="submit" title="Додати введене завдання">Додати завдання</button>
+
+            <h2>Додані завдання</h2>
+            <ul>
+                <% for( var i=0; i < task.length; i++){ %>
+                    <li>
+                        <input type="checkbox" name="check" value="<%= task[i] %>" /> 
+                        <%= task[i] %>
+                    </li>
+                <% } %>
+            </ul>
+
+            <button formaction="/movetocompletetask" type="submit" title="Перемістити відмічені завдання у виконані">
+                Виконати завдання
+            </button>
+
+            <h2>Виконані завдання</h2>
+            <ul>
+                <% for(var i=0; i < complete.length; i++){ %>
+                    <li>
+                        <input type="checkbox" checked disabled> 
+                        <span style="text-decoration: line-through; color: #777;"><%= complete[i] %></span>
+                    </li>
+                <% } %>
+            </ul>
+        </form>
+    </div>
+</body>
+</html>
